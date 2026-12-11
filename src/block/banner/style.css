@@ -10,7 +10,8 @@
 	inset: auto 1rem 1rem auto;
 }
 
-:where(.wp-block-celestial-cookie-consent-banner[hidden], .wp-block-celestial-cookie-consent-banner [hidden]) {
+:where(.wp-block-celestial-cookie-consent-banner[hidden], .wp-block-celestial-cookie-consent-banner [hidden]),
+:where(.wp-block-celestial-cookie-consent-banner[aria-hidden="true"]) {
 	display: none !important;
 }
 

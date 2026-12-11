@@ -12,7 +12,7 @@ if ( ! celestial_cookie_consent_prepare_banner_block() ) {
 $position      = 'right' === ( $attributes['position'] ?? '' ) ? 'right' : 'left';
 $outline_class = celestial_cookie_consent_get_outline_class();
 ?>
-<div <?php echo get_block_wrapper_attributes( array( 'class' => 'ccc-position-' . $position ) ); ?> data-wp-interactive="celestial-cookie-consent" data-wp-init="callbacks.initialize" data-wp-bind--hidden="state.hideBanner" hidden>
+<div <?php echo get_block_wrapper_attributes( array( 'class' => 'ccc-position-' . $position ) ); ?> data-wp-interactive="celestial-cookie-consent" data-wp-init="callbacks.initialize" data-wp-bind--hidden="state.hideBanner" aria-hidden="true" hidden>
 	<section aria-labelledby="celestial-cookie-consent-title" data-wp-bind--hidden="state.hidePanel" hidden>
 		<h2 id="celestial-cookie-consent-title" data-wp-text="state.labels.title"></h2>
 		<p><span data-wp-text="state.message"></span> <a data-wp-bind--hidden="state.hidePolicy" data-wp-bind--href="state.policyUrl" data-wp-text="state.labels.policy" hidden></a></p>
