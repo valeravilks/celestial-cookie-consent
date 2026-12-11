@@ -14,6 +14,12 @@
 	display: none !important;
 }
 
+.ccc-debug-reset {
+	position: fixed;
+	inset: auto 1rem 1rem auto;
+	z-index: 10000;
+}
+
 :where(.wp-block-celestial-cookie-consent-banner > section, .wp-block-celestial-cookie-consent-banner > dialog, .ccc-editor-preview.wp-block-celestial-cookie-consent-banner) {
 	box-sizing: border-box;
 	padding: 1rem;

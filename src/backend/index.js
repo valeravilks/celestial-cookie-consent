@@ -2,8 +2,6 @@ import domReady from '@wordpress/dom-ready';
 import { createRoot } from '@wordpress/element';
 
 import BannerSettingsForm from './components/BannerSettingsForm';
-import ScriptsSettingsForm from './components/ScriptsSettingsForm';
-import useScriptRows from './hooks/useScriptRows';
 import useSettings from './hooks/useSettings';
 
 function BannerSettings() {
@@ -30,30 +28,7 @@ function BannerSettings() {
 	);
 }
 
-function ScriptsSettings( { config } ) {
-	const { rows, serializedScripts, addRow, updateRow, removeRow } = useScriptRows( config.scripts );
-
-	return (
-		<ScriptsSettingsForm
-			actionUrl={ config.actionUrl }
-			nonce={ config.nonce }
-			status={ config.status }
-			rows={ rows }
-			serializedScripts={ serializedScripts }
-			onAddRow={ addRow }
-			onRowChange={ updateRow }
-			onRemoveRow={ removeRow }
-		/>
-	);
-}
-
 domReady( () => {
 	const container = document.getElementById( 'celestial-cookie-consent-settings' );
-	const scriptsConfig = document.getElementById( 'celestial-cookie-consent-scripts-config' );
-	createRoot( container ).render(
-		<>
-			<BannerSettings />
-			{ scriptsConfig && <ScriptsSettings config={ JSON.parse( scriptsConfig.textContent ) } /> }
-		</>
-	);
+	createRoot( container ).render( <BannerSettings /> );
 } );

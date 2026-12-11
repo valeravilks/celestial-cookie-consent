@@ -12,6 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
+
 require_once __DIR__ . '/includes/updates.php';
 
 function celestial_cookie_consent_load_textdomain() {
@@ -113,16 +114,6 @@ add_action( 'admin_menu', 'celestial_cookie_consent_admin_menu' );
 function celestial_cookie_consent_render_settings() {
 	echo '<div class="wrap"><h1>Celestial Cookie Consent</h1><div id="celestial-cookie-consent-settings"></div></div>';
 
-	if ( celestial_cookie_consent_can_manage_scripts() ) {
-		$status = isset( $_GET['ccc-scripts-status'] ) && is_string( $_GET['ccc-scripts-status'] ) ? sanitize_key( wp_unslash( $_GET['ccc-scripts-status'] ) ) : '';
-		$config = array(
-			'actionUrl' => admin_url( 'admin-post.php' ),
-			'nonce'     => wp_create_nonce( 'celestial_cookie_consent_save_scripts' ),
-			'scripts'   => get_option( 'celestial_cookie_consent_scripts', array() ),
-			'status'    => $status,
-		);
-		echo '<script type="application/json" id="celestial-cookie-consent-scripts-config">' . wp_json_encode( $config, JSON_HEX_TAG ) . '</script>';
-	}
 	if ( ! is_readable( __DIR__ . '/build/backend/index.asset.php' ) ) {
 		echo '<p>' . esc_html__( 'Build the admin assets with npm run build.', 'celestial-cookie-consent' ) . '</p>';
 	}
@@ -236,6 +227,7 @@ function celestial_cookie_consent_prepare_banner_block() {
 			'message'  => get_option( 'celestial_cookie_consent_message' ),
 			'policyUrl' => esc_url_raw( get_privacy_policy_url(), array( 'http', 'https' ) ),
 			'version'  => $version,
+			'debug'    => defined( 'WP_DEBUG' ) && WP_DEBUG,
 			'scripts'  => $items,
 			'labels'   => array(
 				'reset'        => __( 'Reset consent', 'celestial-cookie-consent' ),
