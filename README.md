@@ -72,7 +72,7 @@ define( 'WP_DEBUG', true );
 
 Плагин автоматически выводит динамический блок **Cookie Consent** через `do_blocks()` в стандартном хуке `wp_footer`. По умолчанию баннер расположен слева. Ранее добавленный в шаблон или на страницу блок сохраняет выбранное положение, если WordPress выводит его до автоматической вставки. На странице отображается один баннер.
 
-WordPress формирует разметку из `src/block/banner/render.php`. Актуальные настройки сайта и переводы передаются через `wp_interactivity_state()`, а действия посетителя обрабатывает `view.js`. Для блока нужен WordPress 6.5 или новее.
+`celestial-cookie-consent.php` загружает модули настроек (`includes/settings.php`), баннера (`includes/banner.php`) и обновлений (`includes/updates.php`). WordPress формирует разметку из `src/block/banner/render.php`. Актуальные настройки сайта и переводы передаются через `wp_interactivity_state()`, а действия посетителя обрабатывает `view.js`. Для блока нужен WordPress 6.5 или новее.
 
 Для выпуска используйте `npm run build`. Для разработки запустите `npm run start:block` и `npm run start:backend` в отдельных терминалах или запустите только ту часть, которую меняете. Обе части используют стандартный `wp-scripts`. Блок обнаруживается по `block.json`, а для админки используется `src/backend/index.js`. Исходники блока лежат в `src/block/banner/` и собираются в `build/block/banner/`. React-админка лежит в `src/backend/` и собирается в `build/backend/`.
 

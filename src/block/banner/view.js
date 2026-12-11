@@ -1,8 +1,7 @@
-import { getContext, getElement, store } from '@wordpress/interactivity';
+import { getElement, store } from '@wordpress/interactivity';
 
 const key = 'celestial_cookie_consent_choice';
 const started = new Set();
-const preferencesHash = '#cookie-preferences';
 
 function cookieAttributes() {
 	return '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
@@ -27,14 +26,13 @@ function writeConsentCookie(value, maxAge) {
 }
 
 function showStorageError(banner) {
-	const container = banner;
-	let notice = container.querySelector(':scope > [data-ccc-storage-error]');
+	let notice = banner.querySelector(':scope > [data-ccc-storage-error]');
 
 	if (!notice) {
 		notice = document.createElement('p');
 		notice.setAttribute('role', 'alert');
 		notice.setAttribute('data-ccc-storage-error', '');
-		container.appendChild(notice);
+		banner.appendChild(notice);
 	}
 
 	notice.textContent = state.labels.storageError;
@@ -60,24 +58,13 @@ function getBanner() {
 const { state } = store('celestial-cookie-consent', {
 	state: {
 		isInitializing: true,
-		debug: false,
 		selection: null,
 		get isPanelVisible() {
-			return state.selection === null;
-		},
-		get hideBanner() {
-			return state.isInitializing || !state.isPanelVisible;
-		},
-		get hidePanel() {
-			return !state.isPanelVisible;
-		},
-		get hidePolicy() {
-			return !state.policyUrl;
+			return !state.isInitializing && state.selection === null;
 		},
 	},
 	callbacks: {
 		initialize() {
-			state.debug = Boolean(state.debug);
 			const [choice, version = ''] = (readConsentCookie() || '').split('.');
 			const count = state.scripts.length;
 
