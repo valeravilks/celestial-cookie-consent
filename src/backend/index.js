@@ -5,7 +5,7 @@ import BannerSettingsForm from './components/BannerSettingsForm';
 import useSettings from './hooks/useSettings';
 
 function BannerSettings() {
-	const { message, setMessage, loading, saving, notice, setNotice, saveSettings } = useSettings();
+	const { settings, setSetting, loading, saving, notice, setNotice, saveSettings } = useSettings();
 
 	function handleSubmit( event ) {
 		event.preventDefault();
@@ -16,12 +16,12 @@ function BannerSettings() {
 
 	return (
 		<BannerSettingsForm
-			message={ message }
+			settings={ settings }
 			loading={ loading }
 			saving={ saving }
 			notice={ notice }
-			showForm={ typeof message === 'string' }
-			onMessageChange={ setMessage }
+			showForm={ settings !== null }
+			onChange={ setSetting }
 			onDismissNotice={ () => setNotice( null ) }
 			onSubmit={ handleSubmit }
 		/>

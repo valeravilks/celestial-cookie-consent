@@ -95,46 +95,18 @@ function celestial_cookie_consent_prepare_banner_block() {
 	}
 	$prepared = true;
 
-	$scripts = get_option( 'celestial_cookie_consent_scripts', array() );
-	$version = $scripts ? hash( 'sha256', wp_json_encode( $scripts ) ) : '';
-	$items = array();
-	foreach ( $scripts as $index => $script ) {
-		$items[] = array_merge(
-			$script,
-			array(
-				'index'         => $index,
-				'descriptionId' => $script['description'] === '' ? null : 'celestial-cookie-consent-description-' . $index,
-			)
-		);
-	}
+	$policy_page_id = absint( get_option( 'celestial_cookie_consent_policy_page_id' ) );
+	$policy_url     = $policy_page_id ? get_permalink( $policy_page_id ) : '';
 
 	wp_interactivity_state(
 		'celestial-cookie-consent',
 		array(
 			// The server renders before the browser can check its consent cookie.
 			'isInitializing' => true,
-			'isPanelVisible'  => false,
-			'debug'           => false,
 			'message'        => get_option( 'celestial_cookie_consent_message' ),
-			'policyUrl'      => esc_url_raw( get_privacy_policy_url(), array( 'http', 'https' ) ),
-			'version'        => $version,
-			'scripts'        => $items,
-			'labels'         => array(
-				'reset'        => __( 'Reset consent', 'celestial-cookie-consent' ),
-				'title'        => __( 'Your cookie choices', 'celestial-cookie-consent' ),
-				'policy'       => __( 'Privacy policy', 'celestial-cookie-consent' ),
-				'customize'    => __( 'Customize', 'celestial-cookie-consent' ),
-				'reject'       => __( 'Reject all', 'celestial-cookie-consent' ),
-				'accept'       => __( 'Accept all', 'celestial-cookie-consent' ),
-				'preferences'  => __( 'Cookie preferences', 'celestial-cookie-consent' ),
-				'close'        => __( 'Close preferences', 'celestial-cookie-consent' ),
-				'instructions' => __( 'Choose which optional scripts this site can run.', 'celestial-cookie-consent' ),
-				'necessary'    => __( 'Necessary', 'celestial-cookie-consent' ),
-				'active'       => __( 'Always active', 'celestial-cookie-consent' ),
-				'remember'     => __( 'The consent cookie remembers your preferences.', 'celestial-cookie-consent' ),
-				'storageError' => __( 'Could not change your cookie preferences. Check your browser settings and try again.', 'celestial-cookie-consent' ),
-				'save'         => __( 'Save preferences', 'celestial-cookie-consent' ),
-			),
+			'policyUrl'      => $policy_url ? esc_url_raw( $policy_url, array( 'http', 'https' ) ) : '',
+			'linkText'       => get_option( 'celestial_cookie_consent_link_text' ),
+			'acceptText'     => get_option( 'celestial_cookie_consent_accept_text' ),
 		)
 	);
 

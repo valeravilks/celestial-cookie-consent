@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Celestial Cookie Consent
  * Description: Lets visitors set their cookie preferences.
- * Version: 1.1.1
+ * Version: 1.2.0
  * Text Domain: celestial-cookie-consent
  * Domain Path: /languages
  * Requires at least: 6.5
@@ -12,7 +12,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-require_once __DIR__ . '/includes/updates.php';
 require_once __DIR__ . '/includes/settings.php';
 require_once __DIR__ . '/includes/banner.php';
 

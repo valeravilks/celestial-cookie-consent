@@ -6,71 +6,36 @@
 defined( 'ABSPATH' ) || exit;
 
 function celestial_cookie_consent_register_settings() {
-	register_setting(
-		'celestial_cookie_consent',
-		'celestial_cookie_consent_message',
-		array(
-			'type'              => 'string',
-			'sanitize_callback' => 'sanitize_textarea_field',
-			'default'           => __( 'Choose whether to allow optional cookies.', 'celestial-cookie-consent' ),
-			'show_in_rest'      => true,
-		)
+	$settings = array(
+		'celestial_cookie_consent_message' => array(
+			'default' => __( 'This site uses cookies.', 'celestial-cookie-consent' ),
+		),
+		'celestial_cookie_consent_link_text' => array(
+			'default' => __( 'Privacy policy', 'celestial-cookie-consent' ),
+		),
+		'celestial_cookie_consent_policy_page_id' => array(
+			'default' => 0,
+			'type'    => 'integer',
+		),
+		'celestial_cookie_consent_accept_text' => array(
+			'default' => __( 'Accept', 'celestial-cookie-consent' ),
+		),
 	);
+
+	foreach ( $settings as $option => $args ) {
+		register_setting(
+			'celestial_cookie_consent',
+			$option,
+			array(
+				'type'              => $args['type'] ?? 'string',
+				'sanitize_callback' => 'integer' === ( $args['type'] ?? 'string' ) ? 'absint' : 'sanitize_text_field',
+				'default'           => $args['default'],
+				'show_in_rest'      => true,
+			)
+		);
+	}
 }
 add_action( 'init', 'celestial_cookie_consent_register_settings' );
-
-function celestial_cookie_consent_can_manage_scripts() {
-	return current_user_can( 'manage_options' ) && current_user_can( 'unfiltered_html' );
-}
-
-function celestial_cookie_consent_save_scripts() {
-	if ( ! celestial_cookie_consent_can_manage_scripts() ) {
-		wp_die( esc_html__( 'You are not allowed to edit scripts.', 'celestial-cookie-consent' ), '', array( 'response' => 403 ) );
-	}
-
-	if ( ( $_SERVER['REQUEST_METHOD'] ?? '' ) !== 'POST' ) {
-		header( 'Allow: POST' );
-		wp_die( '', '', array( 'response' => 405 ) );
-	}
-
-	$nonce = isset( $_POST['_wpnonce'] ) && is_string( $_POST['_wpnonce'] ) ? wp_unslash( $_POST['_wpnonce'] ) : '';
-	if ( ! wp_verify_nonce( $nonce, 'celestial_cookie_consent_save_scripts' ) ) {
-		wp_nonce_ays( 'celestial_cookie_consent_save_scripts' );
-	}
-
-	$status = 'error';
-	$raw = isset( $_POST['scripts'] ) && is_string( $_POST['scripts'] ) ? wp_unslash( $_POST['scripts'] ) : '';
-	$submitted = json_decode( $raw );
-	if ( is_array( $submitted ) ) {
-		$scripts = array();
-		foreach ( $submitted as $script ) {
-			if ( ! is_object( $script ) ||
-				! isset( $script->name, $script->description, $script->code ) ||
-				! is_string( $script->name ) ||
-				! is_string( $script->description ) ||
-				! is_string( $script->code ) ) {
-				break;
-			}
-
-			$scripts[] = array(
-				'name'        => sanitize_text_field( $script->name ),
-				'description' => sanitize_textarea_field( $script->description ),
-				'code'        => $script->code,
-			);
-		}
-
-		if ( count( $scripts ) === count( $submitted ) ) {
-			if ( update_option( 'celestial_cookie_consent_scripts', $scripts, false ) ||
-				$scripts === get_option( 'celestial_cookie_consent_scripts', array() ) ) {
-				$status = 'saved';
-			}
-		}
-	}
-
-	wp_safe_redirect( add_query_arg( 'ccc-scripts-status', $status, admin_url( 'options-general.php?page=celestial-cookie-consent' ) ), 303 );
-	exit;
-}
-add_action( 'admin_post_celestial_cookie_consent_save_scripts', 'celestial_cookie_consent_save_scripts' );
 
 function celestial_cookie_consent_admin_menu() {
 	$page = add_options_page(

@@ -6,16 +6,6 @@
   "icon": "privacy",
   "description": "Displays the site's cookie consent banner.",
   "textdomain": "celestial-cookie-consent",
-  "attributes": {
-    "position": {
-      "type": "string",
-      "enum": [
-        "left",
-        "right"
-      ],
-      "default": "left"
-    }
-  },
   "supports": {
     "html": false,
     "multiple": false,
@@ -30,11 +20,11 @@
   ],
   "viewScriptModule": "file:./view.js",
   "selectors": {
-    "color": ".wp-block-celestial-cookie-consent-banner > section, .wp-block-celestial-cookie-consent-banner > dialog, .wp-block-celestial-cookie-consent-banner.ccc-editor-preview",
-    "border": ".wp-block-celestial-cookie-consent-banner > section, .wp-block-celestial-cookie-consent-banner > dialog, .wp-block-celestial-cookie-consent-banner.ccc-editor-preview",
-    "shadow": ".wp-block-celestial-cookie-consent-banner > section, .wp-block-celestial-cookie-consent-banner > dialog, .wp-block-celestial-cookie-consent-banner.ccc-editor-preview",
+    "color": ".wp-block-celestial-cookie-consent-banner > section, .wp-block-celestial-cookie-consent-banner.ccc-editor-preview",
+    "border": ".wp-block-celestial-cookie-consent-banner > section, .wp-block-celestial-cookie-consent-banner.ccc-editor-preview",
+    "shadow": ".wp-block-celestial-cookie-consent-banner > section, .wp-block-celestial-cookie-consent-banner.ccc-editor-preview",
     "spacing": {
-      "padding": ".wp-block-celestial-cookie-consent-banner > section, .wp-block-celestial-cookie-consent-banner > dialog, .wp-block-celestial-cookie-consent-banner.ccc-editor-preview"
+      "padding": ".wp-block-celestial-cookie-consent-banner > section, .wp-block-celestial-cookie-consent-banner.ccc-editor-preview"
     }
   }
 }
