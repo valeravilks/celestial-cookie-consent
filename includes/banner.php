@@ -112,7 +112,9 @@ function celestial_cookie_consent_prepare_banner_block() {
 		'celestial-cookie-consent',
 		array(
 			// The server renders before the browser can check its consent cookie.
-			'isPanelVisible' => false,
+			'isInitializing' => true,
+			'isPanelVisible'  => false,
+			'debug'           => false,
 			'message'        => get_option( 'celestial_cookie_consent_message' ),
 			'policyUrl'      => esc_url_raw( get_privacy_policy_url(), array( 'http', 'https' ) ),
 			'version'        => $version,
