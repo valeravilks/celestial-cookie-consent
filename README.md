@@ -1,5 +1,9 @@
 # Celestial Cookie Consent
 
+[![Открыть в WordPress Playground](https://img.shields.io/badge/WordPress_Playground-Open_demo-3858e9?logo=wordpress)](https://playground.wordpress.net/#%7B%22landingPage%22%3A%22%2F%22%2C%22steps%22%3A%5B%7B%22step%22%3A%22installPlugin%22%2C%22pluginData%22%3A%7B%22resource%22%3A%22url%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fvaleravilks%2Fcelestial-cookie-consent%2Freleases%2Fdownload%2Fv1.1.0%2Fcelestial-cookie-consent-1.1.0.zip%22%7D%2C%22options%22%3A%7B%22activate%22%3Atrue%7D%7D%5D%7D)
+
+Демо запускает WordPress в браузере и устанавливает плагин версии **1.1.0**. Docker не нужен.
+
 Плагин для WordPress показывает баннер cookies и сохраняет выбор посетителя на 180 дней. Посетитель может принять или отклонить необязательные скрипты, выбрать их по отдельности и изменить выбор через ссылку `#cookie-preferences`.
 
 В разделе **Настройки → Cookie Consent** администратор может изменить текст баннера. Страница написана на React с компонентами WordPress, а текст баннера читается и сохраняется через `useSettings` и `@wordpress/api-fetch` в стандартном REST API настроек WordPress. Подход описан в [статье WordPress Developer Blog](https://developer.wordpress.org/news/2024/03/how-to-use-wordpress-react-components-for-plugin-pages/). На публичных страницах работает отдельный скрипт на JavaScript.
